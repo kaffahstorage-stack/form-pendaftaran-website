@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Daftarkan Masjid | Audio Masjid Indonesia</title>
+
+<meta name="description"
+content="Daftarkan masjid Anda untuk ikut survey Audio Masjid Indonesia bersama Wira Audio.">
+
+<meta name="theme-color" content="#0f766e">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:
+    'Poppins',
+    sans-serif;
+
+    background:#061413;
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-glow{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-3;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(20,184,166,0.22),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(15,118,110,0.25),
+    transparent 40%),
+
+    #061413;
+}
+
+.grid-bg{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-2;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+    background-size:40px 40px;
+
+    mask-image:radial-gradient(circle at center, black 40%, transparent 90%);
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:rgba(94,234,212,0.4);
+
+    animation:floatParticle linear infinite;
+}
+
+@keyframes floatParticle{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    position:fixed;
+
+    top:15px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:999;
+
+    width:95%;
+    max-width:1100px;
+}
+
+.nav-box{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(15,118,110,0.6),
+        rgba(20,184,166,0.35)
+    );
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:999px;
+
+    padding:12px 18px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.25);
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    text-decoration:none;
+    color:white;
+}
+
+.logo-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:18px;
+
+    box-shadow:
+    0 10px 25px rgba(20,184,166,0.25);
+}
+
+.logo-text{
+    font-weight:700;
+    font-size:15px;
+}
+
+.back-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,0.08);
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+
+    background:#14b8a6;
+
+    transform:translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:
+    140px 20px
+    80px;
+}
+
+.form-container{
+
+    width:100%;
+    max-width:720px;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+
+.form-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.05),
+        rgba(20,184,166,0.05)
+    );
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:34px;
+
+    padding:45px 35px;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.35);
+}
+
+/* glow */
+
+.form-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:
+    radial-gradient(circle,
+    rgba(94,234,212,0.16),
+    transparent 70%);
+
+    top:-100px;
+    right:-100px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.form-title{
+    text-align:center;
+    margin-top:-10px;
+    margin-bottom:35px;
+}
+
+.form-title .icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+    margin-bottom:18px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:38px;
+
+    box-shadow:
+    0 15px 40px rgba(20,184,166,0.35);
+}
+
+.form-title h1{
+
+    font-size:46px;
+
+    margin-bottom:14px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ffffff,
+        #5eead4
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.form-title p{
+
+    color:#d1d5db;
+
+    line-height:1.8;
+
+    font-size:15px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    color:#d1d5db;
+
+    font-size:14px;
+}
+
+.input-box{
+
+    display:flex;
+    align-items:flex-start;
+
+    gap:12px;
+
+    padding:16px 18px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.3s;
+}
+
+.input-box:focus-within{
+
+    border-color:#14b8a6;
+
+    box-shadow:
+    0 0 25px rgba(20,184,166,0.18);
+}
+
+.input-box i{
+
+    color:#5eead4;
+
+    margin-top:3px;
+}
+
+.input-box input,
+.input-box textarea,
+.input-box select{
+
+    width:100%;
+
+    background:transparent;
+
+    border:none;
+    outline:none;
+
+    color:white;
+
+    font-size:15px;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.input-box textarea{
+
+    resize:none;
+
+    min-height:120px;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder{
+    color:#94a3b8;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.submit-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:700;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    transition:0.35s;
+
+    box-shadow:
+    0 15px 35px rgba(20,184,166,0.28);
+}
+
+.submit-btn:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.01);
+
+    box-shadow:
+    0 20px 40px rgba(20,184,166,0.4);
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+
+    display:none;
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:#99f6e4;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+
+.success-box{
+
+    margin-top:25px;
+
+    display:none;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:rgba(20,184,166,0.12);
+
+    border:1px solid rgba(94,234,212,0.25);
+
+    text-align:center;
+
+    animation:fadeIn 0.5s ease;
+}
+
+.success-box h3{
+
+    margin-bottom:8px;
+
+    color:#5eead4;
+}
+
+.success-box p{
+
+    color:#d1d5db;
+    line-height:1.7;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   INFO BOX
+========================= */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+    margin-top:28px;
+}
+
+.info-card{
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    transition:0.3s;
+}
+
+.info-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:#14b8a6;
+}
+
+.info-card i{
+
+    font-size:28px;
+
+    color:#5eead4;
+
+    margin-bottom:14px;
+}
+
+.info-card h3{
+
+    margin-bottom:10px;
+
+    font-size:17px;
+}
+
+.info-card p{
+
+    color:#d1d5db;
+
+    line-height:1.7;
+
+    font-size:14px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    color:#d1d5db;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .form-card{
+
+        padding:35px 22px;
+    }
+
+    .form-title h1{
+
+        font-size:32px;
+    }
+
+    .nav-box{
+
+        padding:10px 14px;
+    }
+
+    .logo-text{
+        display:none;
+    }
+
+}
+/* =========================
+   NAVBAR FIX CENTER
+========================= */
+
+.navbar{
+    position:fixed;
+
+    top:14px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:99999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    width:auto;
+}
+
+/* DYNAMIC ISLAND */
+
+.dynamic-island{
+
+    position:relative;
+
+    width:160px;
+    height:52px;
+
+    border-radius:999px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+
+    transition:0.45s cubic-bezier(.68,-0.55,.27,1.55);
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(20,184,166,0.35),
+        rgba(15,118,110,0.55)
+    );
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.35),
+    inset 0 1px 1px rgba(255,255,255,0.08);
+}
+
+/* SAAT DIBUKA */
+
+.dynamic-island.active{
+
+    width:min(95vw,1100px);
+
+    height:72px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        left:50%;
+        transform:translateX(-50%);
+
+        width:auto;
+
+        padding:0;
+    }
+
+    .dynamic-island{
+
+        width:170px;
+        height:48px;
+    }
+
+    .dynamic-island.active{
+
+        width:95vw;
+
+        max-width:95vw;
+
+        height:64px;
+    }
+
+}
+
+/* GLOW */
+
+.dynamic-island::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,0.2),
+        transparent 70%
+    );
+
+    top:-40px;
+    left:-40px;
+}
+
+/* CAMERA */
+
+.island-camera{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    position:absolute;
+
+    right:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    box-shadow:
+    0 0 12px rgba(255,255,255,0.8);
+}
+
+/* LABEL */
+
+.island-label{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:700;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    transition:0.3s;
+}
+
+/* HIDE LABEL */
+
+.dynamic-island.active .island-label{
+
+    opacity:0;
+
+    transform:
+    translate(-50%,-50%)
+    scale(0.8);
+}
+
+/* CONTENT */
+
+.island-content{
+
+    width:100%;
+
+    padding:0 20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:0.3s;
+}
+
+.dynamic-island.active .island-content{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+/* LEFT */
+
+.nav-left{
+    display:flex;
+    align-items:center;
+}
+
+.logo-link{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    text-decoration:none;
+    color:white;
+}
+
+.logo-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:
+    0 10px 25px rgba(20,184,166,0.35);
+}
+
+.logo-text{
+
+    font-size:16px;
+    font-weight:700;
+}
+
+/* MENU */
+
+.nav-menu{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* LINK */
+
+.nav-link{
+
+    color:#d1d5db;
+
+    text-decoration:none;
+
+    padding:11px 15px;
+
+    border-radius:999px;
+
+    transition:0.25s;
+
+    font-size:14px;
+    font-weight:500;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav-link:hover{
+
+    background:rgba(255,255,255,0.08);
+
+    color:white;
+}
+
+/* BUTTON */
+
+.nav-btn{
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:12px 22px;
+
+    border-radius:999px;
+
+    text-decoration:none;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    overflow:hidden;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 10px 30px rgba(20,184,166,0.35);
+}
+
+/* SHINE */
+
+.nav-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+    );
+
+    transition:0.6s;
+}
+
+.nav-btn:hover::before{
+    left:120%;
+}
+
+.nav-btn:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.03);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        width:100%;
+
+        left:0;
+        top:10px;
+
+        transform:none;
+
+        display:flex;
+        justify-content:center;
+
+        padding:0 10px;
+    }
+
+    .dynamic-island{
+
+        width:170px;
+        height:46px;
+    }
+
+    .dynamic-island.active{
+
+        width:95%;
+        max-width:95%;
+
+        height:64px;
+
+        padding:0 10px;
+    }
+
+    .logo-text{
+        display:none;
+    }
+
+    .nav-menu{
+
+        overflow-x:auto;
+
+        gap:8px;
+
+        scrollbar-width:none;
+    }
+
+    .nav-menu::-webkit-scrollbar{
+        display:none;
+    }
+
+    .nav-link,
+    .nav-btn{
+
+        flex:none;
+
+        white-space:nowrap;
+
+        padding:10px 14px;
+
+        font-size:13px;
+    }
+
+}
+/* =========================
+   QUESTION BUILDER
+========================= */
+
+.question-builder{
+
+    margin-top:35px;
+
+    padding:25px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.04),
+        rgba(20,184,166,0.04)
+    );
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(14px);
+}
+
+/* HEADER */
+
+.builder-header{
+
+    margin-bottom:22px;
+}
+
+.builder-header h2{
+
+    font-size:24px;
+
+    margin-bottom:10px;
+
+    color:#5eead4;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.builder-header p{
+
+    color:#cbd5e1;
+
+    line-height:1.7;
+
+    font-size:14px;
+}
+
+/* QUESTION CARD */
+
+.question-card{
+
+    margin-bottom:18px;
+
+    padding:22px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    animation:fadeQuestion 0.4s ease;
+}
+
+@keyframes fadeQuestion{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TOP */
+
+.question-top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+/* NUMBER */
+
+.question-number{
+
+    font-size:15px;
+    font-weight:700;
+
+    color:#5eead4;
+}
+
+/* DELETE */
+
+.delete-question{
+
+    width:38px;
+    height:38px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    rgba(239,68,68,0.18);
+
+    transition:0.3s;
+}
+
+.delete-question:hover{
+
+    background:#ef4444;
+
+    transform:scale(1.05);
+}
+
+/* INPUT */
+
+.question-input{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.05);
+
+    color:white;
+
+    font-size:15px;
+
+    margin-bottom:15px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+}
+
+.question-input::placeholder{
+    color:#94a3b8;
+}
+
+/* SELECT */
+
+.question-select{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    border:none;
+    outline:none;
+
+    background:rgba(255,255,255,0.05);
+
+    color:white;
+
+    font-size:15px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+}
+
+/* OPTION */
+
+.question-select option{
+
+    background:#061413;
+    color:white;
+}
+
+/* BUTTON */
+
+.add-question-btn{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    margin-top:10px;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    transition:0.3s;
+}
+
+.add-question-btn:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.01);
+
+    box-shadow:
+    0 15px 35px rgba(20,184,166,0.25);
+}
+/* =========================
+   SUCCESS MODAL
+========================= */
+
+.success-modal{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.55);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:0.35s;
+
+    z-index:999999;
+}
+
+.success-modal.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+.success-modal-box{
+
+    width:100%;
+    max-width:430px;
+
+    padding:40px 30px;
+
+    border-radius:32px;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(15,118,110,0.85),
+        rgba(20,184,166,0.25)
+    );
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(20px);
+
+    animation:popupShow 0.4s ease;
+}
+
+.success-icon{
+
+    width:95px;
+    height:95px;
+
+    margin:auto;
+    margin-bottom:22px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+
+    color:white;
+
+    box-shadow:
+    0 15px 40px rgba(20,184,166,0.35);
+}
+
+.success-modal-box h2{
+
+    font-size:30px;
+
+    margin-bottom:14px;
+}
+
+.success-modal-box p{
+
+    color:#d1d5db;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+.success-modal-box button{
+
+    border:none;
+
+    padding:15px 28px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    transition:0.3s;
+}
+
+.success-modal-box button:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.03);
+}
+
+@keyframes popupShow{
+
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+/* =========================
+   WARNING MODAL
+========================= */
+
+.warning-modal{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.55);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:0.35s;
+
+    z-index:999999;
+}
+
+.warning-modal.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+.warning-box{
+
+    width:100%;
+    max-width:420px;
+
+    padding:35px 28px;
+
+    border-radius:28px;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(239,68,68,0.9),
+        rgba(127,29,29,0.8)
+    );
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    animation:popupShow 0.35s ease;
+}
+
+.warning-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+    margin-bottom:20px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,0.12);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+
+    color:white;
+}
+
+.warning-box h2{
+
+    margin-bottom:12px;
+
+    font-size:28px;
+}
+
+.warning-box p{
+
+    color:#f1f5f9;
+
+    line-height:1.7;
+
+    margin-bottom:22px;
+}
+
+.warning-box button{
+
+    border:none;
+
+    padding:14px 26px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:700;
+
+    background:white;
+
+    color:#7f1d1d;
+
+    transition:0.25s;
+}
+
+.warning-box button:hover{
+
+    transform:scale(1.05);
+}
+
+/* INPUT ERROR */
+
+.input-error{
+
+    border-color:#ef4444 !important;
+
+    box-shadow:
+    0 0 20px rgba(239,68,68,0.35) !important;
+}
+/* =========================
+   TERMS SECTION
+========================= */
+
+.terms-section{
+
+    margin-top:120px;
+    margin-bottom:35px;
+
+    padding:
+    0 20px;
+}
+
+/* HEADER */
+
+.terms-header{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.terms-header h2{
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+    color:#5eead4;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+}
+
+.terms-header p{
+
+    color:#cbd5e1;
+
+    line-height:1.7;
+}
+
+/* GRID */
+
+.terms-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+}
+
+/* CARD */
+
+.terms-card{
+
+    padding:24px;
+
+    border-radius:24px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.05),
+        rgba(20,184,166,0.06)
+    );
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(14px);
+
+    transition:0.3s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* GLOW */
+
+.terms-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(94,234,212,0.12),
+        transparent 70%
+    );
+
+    top:-40px;
+    right:-40px;
+}
+
+/* HOVER */
+
+.terms-card:hover{
+
+    transform:
+    translateY(-6px);
+
+    border-color:#14b8a6;
+
+    box-shadow:
+    0 15px 35px rgba(20,184,166,0.15);
+}
+
+/* TITLE */
+
+.terms-card h3{
+
+    font-size:18px;
+
+    margin-bottom:12px;
+
+    color:#5eead4;
+}
+
+/* TEXT */
+
+.terms-card p{
+
+    color:#d1d5db;
+
+    line-height:1.8;
+
+    font-size:14px;
+}
+@media(max-width:768px){
+
+    .terms-section{
+
+        margin-top:95px;
+    }
+
+}
+/* =========================
+   REGISTER ANIMATION
+========================= */
+
+.register-animation{
+
+    position:relative;
+
+    width:240px;
+    height:240px;
+
+    margin:auto;
+    margin-bottom:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* GLOW */
+
+.register-glow{
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(94,234,212,0.18),
+        transparent 70%
+    );
+
+    animation:pulseGlow 4s ease-in-out infinite;
+}
+
+/* MOSQUE */
+
+.register-mosque{
+
+    position:relative;
+
+    width:120px;
+    height:120px;
+
+    border-radius:32px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:58px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    box-shadow:
+    0 20px 50px rgba(20,184,166,0.35);
+
+    animation:
+    floatMosque 4s ease-in-out infinite;
+}
+
+/* FORM ICON */
+
+.flying-form{
+
+    position:absolute;
+
+    width:58px;
+    height:58px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:24px;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border:
+    1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* FORM 1 */
+
+.form-1{
+
+    top:10px;
+    left:10px;
+
+    animation:
+    fly1 5s ease-in-out infinite;
+}
+
+/* FORM 2 */
+
+.form-2{
+
+    top:30px;
+    right:0;
+
+    animation:
+    fly2 6s ease-in-out infinite;
+}
+
+/* FORM 3 */
+
+.form-3{
+
+    bottom:10px;
+    left:20px;
+
+    animation:
+    fly3 5.5s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes floatMosque{
+
+    0%,100%{
+        transform:
+        translateY(0px);
+    }
+
+    50%{
+        transform:
+        translateY(-10px);
+    }
+
+}
+
+@keyframes pulseGlow{
+
+    0%,100%{
+        transform:scale(1);
+        opacity:0.7;
+    }
+
+    50%{
+        transform:scale(1.12);
+        opacity:1;
+    }
+
+}
+
+@keyframes fly1{
+
+    0%,100%{
+        transform:
+        translate(0,0)
+        rotate(-8deg);
+    }
+
+    50%{
+        transform:
+        translate(18px,-18px)
+        rotate(8deg);
+    }
+
+}
+
+@keyframes fly2{
+
+    0%,100%{
+        transform:
+        translate(0,0)
+        rotate(10deg);
+    }
+
+    50%{
+        transform:
+        translate(-20px,14px)
+        rotate(-10deg);
+    }
+
+}
+
+@keyframes fly3{
+
+    0%,100%{
+        transform:
+        translate(0,0)
+        rotate(-6deg);
+    }
+
+    50%{
+        transform:
+        translate(22px,-12px)
+        rotate(6deg);
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .register-animation{
+
+        width:190px;
+        height:190px;
+    }
+
+    .register-mosque{
+
+        width:95px;
+        height:95px;
+
+        font-size:46px;
+    }
+
+    .flying-form{
+
+        width:48px;
+        height:48px;
+
+        font-size:20px;
+    }
+
+}
+/* =========================
+   WEBSITE LOADER
+========================= */
+
+.website-loader{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,
+    rgba(20,184,166,0.2),
+    transparent 40%),
+
+    #061413;
+
+    z-index:999999999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    transition:1s ease;
+}
+
+/* HIDE */
+
+.website-loader.hide{
+
+    opacity:0;
+    visibility:hidden;
+}
+
+/* CONTENT */
+
+.loader-content{
+
+    text-align:center;
+
+    position:relative;
+}
+
+/* GLOW */
+
+.loader-glow{
+
+    position:absolute;
+
+    width:240px;
+    height:240px;
+
+    background:
+    radial-gradient(circle,
+    rgba(94,234,212,0.22),
+    transparent 70%);
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    animation:pulseLoader 3s ease-in-out infinite;
+}
+
+/* ICON */
+
+.loader-mosque{
+
+    width:120px;
+    height:120px;
+
+    margin:auto;
+    margin-bottom:25px;
+
+    border-radius:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:58px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #14b8a6,
+        #0f766e
+    );
+
+    box-shadow:
+    0 20px 50px rgba(20,184,166,0.35);
+
+    animation:
+    floatLoader 3s ease-in-out infinite;
+}
+
+/* TITLE */
+
+.loader-content h2{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+}
+
+/* TEXT */
+
+.loader-content p{
+
+    color:#cbd5e1;
+
+    margin-bottom:25px;
+}
+
+/* BAR */
+
+.loader-bar{
+
+    width:260px;
+    height:10px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    margin:auto;
+}
+
+/* PROGRESS */
+
+.loader-progress{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #14b8a6,
+        #5eead4
+    );
+
+    animation:loadingBar 3s linear forwards;
+}
+
+/* ANIMATION */
+
+@keyframes floatLoader{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+
+@keyframes pulseLoader{
+
+    0%,100%{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+        opacity:0.7;
+    }
+
+    50%{
+        transform:
+        translate(-50%,-50%)
+        scale(1.15);
+
+        opacity:1;
+    }
+
+}
+
+@keyframes loadingBar{
+
+    from{
+        width:0%;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+
+</style>
+</head>
+<body>
+<!-- REGISTER ANIMATION -->
+
+<div class="register-animation">
+
+    <!-- GLOW -->
+    <div class="register-glow"></div>
+
+    <!-- MOSQUE -->
+    <div class="register-mosque">
+        <i class="fa-solid fa-mosque"></i>
+    </div>
+
+    <!-- FLYING FORM -->
+    <div class="flying-form form-1">
+        <i class="fa-solid fa-file-lines"></i>
+    </div>
+
+    <div class="flying-form form-2">
+        <i class="fa-solid fa-file-signature"></i>
+    </div>
+
+    <div class="flying-form form-3">
+        <i class="fa-solid fa-clipboard-check"></i>
+    </div>
+
+</div>
+
+<!-- TITLE -->
+
+<div class="form-title">
+
+    <h1>Daftarkan Masjid</h1>
+
+    <p>
+        Daftarkan masjid Anda untuk ikut
+        survey Audio Masjid Indonesia 🕌✨
+    </p>
+
+</div>
+<!-- =========================
+     WARNING MODAL
+========================= -->
+
+<div class="warning-modal" id="warningModal">
+
+    <div class="warning-box">
+
+        <div class="warning-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2>Form Belum Lengkap 😭</h2>
+
+        <p id="warningText">
+            Masih ada data yang belum diisi.
+        </p>
+
+        <button id="closeWarningModal">
+            Oke Siap 😁
+        </button>
+
+    </div>
+
+</div>
+<!-- =========================
+     SUCCESS MODAL
+========================= -->
+
+<div class="success-modal" id="successModal">
+
+    <div class="success-modal-box">
+
+        <div class="success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h2>Pendaftaran Berhasil 😁</h2>
+
+        <p>
+            Data masjid berhasil dikirim ke sistem
+            Audio Masjid Indonesia 🕌✨
+        </p>
+
+        <button id="closeSuccessModal">
+            Tutup
+        </button>
+
+    </div>
+
+</div>
+<div class="bg-glow"></div>
+<div class="grid-bg"></div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAVBAR -->
+
+<!-- =========================
+     DYNAMIC ISLAND NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+<div class="dynamic-island" id="dynamicIsland">
+
+    <!-- LABEL -->
+
+    <div class="island-label">
+        <i class="fa-solid fa-mosque"></i>
+        Menu
+    </div>
+
+    <!-- CAMERA DOT -->
+
+    <div class="island-camera"></div>
+
+    <!-- CONTENT -->
+
+    <div class="island-content">
+
+        <!-- LEFT -->
+
+<div class="nav-left">
+
+    <a href="https://audiomasjidindonesia.web.id/"
+       class="logo-link">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-mosque"></i>
+        </div>
+
+        <div class="logo-text">
+            Audio Masjid
+        </div>
+
+    </a>
+
+</div>
+
+        <!-- MENU -->
+
+        <div class="nav-menu">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="#registerForm" class="nav-link">
+                <i class="fa-solid fa-pen"></i>
+                Form
+            </a>
+
+            <a href="https://wira.audiomasjidindonesia.web.id/"
+               class="nav-link">
+               <i class="fa-solid fa-globe"></i>
+               WiraAudio
+            </a>
+
+            <a href="https://survey.audiomasjidindonesia.web.id/"
+               class="nav-btn">
+
+                <i class="fa-solid fa-rocket"></i>
+                Survey
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</nav>
+<!-- =========================
+     SYARAT PENDAFTARAN
+========================= -->
+
+<div class="terms-section">
+
+    <div class="terms-header">
+
+        <h2>
+            <i class="fa-solid fa-circle-info"></i>
+            Syarat Pendaftaran
+        </h2>
+
+        <p>
+            Pastikan masjid memenuhi syarat berikut 😁
+        </p>
+
+    </div>
+
+    <div class="terms-grid">
+
+        <!-- CARD -->
+
+        <div class="terms-card">
+
+            <h3>
+                Syarat Pertama
+            </h3>
+
+            <p>
+                tolong isi data sesuai yang anda ingin tambahkan 😁
+            </p>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="terms-card">
+
+            <h3>
+                Syarat Kedua
+            </h3>
+
+            <p>
+                Silahkan Donasi seikhlasnya untuk pengembangan website ini 😁
+            </p>
+
+        </div>
+
+        
+
+    </div>
+
+</div>
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="form-container">
+
+<div class="form-card">
+
+    <!-- TITLE -->
+
+    <div class="form-title">
+
+        <div class="icon">
+            <i class="fa-solid fa-mosque"></i>
+        </div>
+
+        <h1>Daftarkan Masjid</h1>
+
+        <p>
+            Daftarkan masjid Anda untuk ikut
+            survey Audio Masjid Indonesia 🕌✨
+        </p>
+
+    </div>
+
+    <!-- FORM -->
+
+    <form id="registerForm" novalidate>
+
+        <div class="input-group">
+
+            <label>Nama Masjid</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-mosque"></i>
+
+                <input
+                type="text"
+                id="namaMasjid"
+                required
+                placeholder="Masukkan Nama Masjid Anda">
+
+            </div>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Kota / Kabupaten</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <input
+                type="text"
+                id="kota"
+                required
+                placeholder="Silahkan masukkan kota / kabupaten">
+
+            </div>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Alamat Lengkap</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-map-location-dot"></i>
+
+                <textarea
+                id="alamat"
+                required
+                placeholder="Masukkan alamat lengkap masjid"></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Nama Pengurus / Relawan</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                type="text"
+                id="pengurus"
+                required
+                placeholder="Nama pengurus">
+
+            </div>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Nomor WhatsApp</label>
+
+            <div class="input-box">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                <input
+                type="tel"
+                id="wa"
+                required
+                placeholder="08xxxxxxxxxx">
+
+            </div>
+
+        </div>
+
+
+
+
+        <div class="input-group">
+
+            <label>Keterangan Tambahan</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-note-sticky"></i>
+
+                <textarea
+                id="catatan"
+                placeholder="Apakah Anda Ingin Menambahkan Sesuatu?"></textarea>
+
+            </div>
+
+        </div>
+<!-- =========================
+     QUESTION BUILDER
+========================= -->
+
+<div class="question-builder">
+
+    <div class="builder-header">
+
+        <h2>
+            <i class="fa-solid fa-list-check"></i>
+            Buat Pertanyaan Survey
+        </h2>
+
+        <p>
+            Tambahkan pertanyaan custom untuk survey masjid 😁
+        </p>
+
+    </div>
+
+    <!-- CONTAINER QUESTION -->
+
+    <div id="questionContainer">
+
+    </div>
+
+    <!-- ADD BUTTON -->
+
+    <button
+    type="button"
+    class="add-question-btn"
+    id="addQuestionBtn">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Tambah Pertanyaan
+
+    </button>
+
+
+
+</div>
+        <!-- BUTTON -->
+
+        <button type="submit" class="submit-btn">
+            🚀 Kirim Pendaftaran
+        </button>
+
+        <!-- LOADING -->
+
+        <div class="loading" id="loadingText">
+            ⏳ Mengirim data...
+        </div>
+
+        <!-- SUCCESS -->
+
+        <div class="success-box" id="successBox">
+
+            <h3>✅ Pendaftaran Berhasil!</h3>
+
+            <p>
+                Data masjid berhasil dikirim ke sistem
+                Audio Masjid Indonesia 😁
+            </p>
+
+        </div>
+
+    </form>
+
+    <!-- INFO -->
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h3>Data Aman</h3>
+
+            <p>
+                Semua data tersimpan aman
+                menggunakan Firebase Realtime Database.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Realtime</h3>
+
+            <p>
+                Data langsung masuk ke sistem
+                secara realtime tanpa reload.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Wira Audio Banjarbaru • Audio Masjid Indonesia
+
+</footer>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+push,
+set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* =========================
+   FIREBASE CONFIG
+========================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA6MQowKRvR2dUePM-CTfnbYoxFuhqcCNA",
+  authDomain: "pendaftaran-survey-masjid.firebaseapp.com",
+
+  databaseURL:
+  "https://pendaftaran-survey-masjid-default-rtdb.asia-southeast1.firebasedatabase.app/",
+
+  projectId: "pendaftaran-survey-masjid",
+
+  storageBucket:
+  "pendaftaran-survey-masjid.firebasestorage.app",
+
+  messagingSenderId: "681604995227",
+
+  appId:
+  "1:681604995227:web:d5b41645c2b2b29e614e3e",
+
+  measurementId: "G-VQRRPVG1VJ"
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const db =
+getDatabase(app);
+
+/* =========================
+   FORM
+========================= */
+
+const form =
+document.getElementById("registerForm");
+
+const loading =
+document.getElementById("loadingText");
+
+const success =
+document.getElementById("successBox");
+
+const successModal =
+document.getElementById("successModal");
+
+const closeSuccessModal =
+document.getElementById("closeSuccessModal");
+
+form.addEventListener("submit", async(e)=>{
+
+    e.preventDefault();
+
+    /* VALIDASI */
+
+    if(!validateForm()){
+        return;
+    }
+
+    loading.style.display = "block";
+
+    success.style.display = "none";
+
+    /* =========================
+       AMBIL QUESTIONS
+    ========================= */
+
+    const questionsArray = [];
+
+    document
+    .querySelectorAll(".question-card")
+    .forEach(card=>{
+
+        const question =
+        card.querySelector(".question-input").value;
+
+        const type =
+        card.querySelector(".question-select").value;
+
+        if(question.trim() !== ""){
+
+            questionsArray.push({
+
+                question,
+                type
+
+            });
+
+        }
+
+    });
+
+    /* =========================
+       DATA
+    ========================= */
+
+    const data = {
+
+        namaMasjid:
+        document.getElementById("namaMasjid").value,
+
+        kota:
+        document.getElementById("kota").value,
+
+        alamat:
+        document.getElementById("alamat").value,
+
+        pengurus:
+        document.getElementById("pengurus").value,
+
+        wa:
+        document.getElementById("wa").value,
+
+        catatan:
+        document.getElementById("catatan").value,
+
+        questions: questionsArray,
+
+        waktu: Date.now(),
+
+        status:"pending"
+
+    };
+
+    try{
+
+    const newRef =
+    push(ref(db,"registeredMasjid"));
+
+    await set(newRef,data);
+
+    loading.style.display = "none";
+
+    form.reset();
+
+    questionContainer.innerHTML = "";
+
+    questionCount = 0;
+
+    createQuestion();
+
+    /* SHOW MODAL */
+
+    successModal.classList.add("show");
+
+}
+
+    catch(err){
+
+        loading.innerHTML =
+        "❌ Gagal mengirim data";
+
+        console.log(err);
+
+    }
+
+});
+/* =========================
+   PARTICLES
+========================= */
+
+const particleContainer =
+document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+
+    const p =
+    document.createElement("div");
+
+    p.classList.add("particle");
+
+    const size =
+    Math.random()*6+2;
+
+    p.style.width =
+    size+"px";
+
+    p.style.height =
+    size+"px";
+
+    p.style.left =
+    Math.random()*100+"vw";
+
+    p.style.top =
+    Math.random()*100+"vh";
+
+    p.style.animationDuration =
+    (Math.random()*18+10)+"s";
+
+    p.style.opacity =
+    Math.random();
+
+    particleContainer.appendChild(p);
+
+}
+
+const island =
+document.getElementById("dynamicIsland");
+
+/* OPEN / CLOSE */
+
+island.addEventListener("click",(e)=>{
+
+    if(
+        e.target.closest(".nav-link") ||
+        e.target.closest(".nav-btn") ||
+        e.target.closest(".logo-link")
+    ){
+        return;
+    }
+
+    island.classList.toggle("active");
+
+});
+
+/* CLOSE OUTSIDE */
+
+document.addEventListener("click",(e)=>{
+
+    if(!island.contains(e.target)){
+
+        island.classList.remove("active");
+
+    }
+
+});
+/* =========================
+   QUESTION BUILDER
+========================= */
+
+const questionContainer =
+document.getElementById("questionContainer");
+
+const addQuestionBtn =
+document.getElementById("addQuestionBtn");
+
+let questionCount = 0;
+
+/* CREATE QUESTION */
+
+function createQuestion(){
+
+    questionCount++;
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "question-card";
+
+    div.innerHTML = `
+
+        <div class="question-top">
+
+            <div class="question-number">
+                Pertanyaan ${questionCount}
+            </div>
+
+            <button
+            type="button"
+            class="delete-question">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </div>
+
+        <input
+        type="text"
+
+        class="question-input"
+
+        placeholder="Tulis pertanyaan survey...">
+
+        <select class="question-select">
+
+            <option value="yesno">
+                Ya / Tidak
+            </option>
+
+            <option value="text">
+                Textbox
+            </option>
+
+            <option value="rating">
+                Rating
+            </option>
+
+            <option value="multiple">
+                Pilihan Ganda
+            </option>
+
+        </select>
+
+    `;
+
+    /* DELETE */
+
+    div
+    .querySelector(".delete-question")
+    .addEventListener("click", ()=>{
+
+        div.remove();
+
+        updateQuestionNumber();
+
+    });
+
+    questionContainer.appendChild(div);
+
+}
+
+/* UPDATE NUMBER */
+
+function updateQuestionNumber(){
+
+    const cards =
+    document.querySelectorAll(".question-card");
+
+    questionCount = 0;
+
+    cards.forEach((card,index)=>{
+
+        questionCount++;
+
+        card.querySelector(
+        ".question-number"
+        ).innerText =
+        `Pertanyaan ${questionCount}`;
+
+    });
+
+}
+
+/* BUTTON */
+
+addQuestionBtn
+.addEventListener("click", createQuestion);
+
+/* FIRST QUESTION */
+
+createQuestion();
+const questionsArray = [];
+
+document
+.querySelectorAll(".dynamic-question")
+.forEach(item=>{
+
+    const question =
+    item.querySelector(".question-label").innerText;
+
+    const answer =
+    item.querySelector("input, textarea, select").value;
+
+    questionsArray.push({
+
+        question,
+        answer
+
+    });
+
+});
+/* CLOSE SUCCESS MODAL */
+
+closeSuccessModal.addEventListener("click",()=>{
+
+    successModal.classList.remove("show");
+
+});
+
+successModal.addEventListener("click",(e)=>{
+
+    if(e.target === successModal){
+
+        successModal.classList.remove("show");
+
+    }
+
+});
+/* =========================
+   VALIDASI FORM
+========================= */
+
+const warningModal =
+document.getElementById("warningModal");
+
+const warningText =
+document.getElementById("warningText");
+
+const closeWarningModal =
+document.getElementById("closeWarningModal");
+
+/* CLOSE */
+
+closeWarningModal.addEventListener("click",()=>{
+
+    warningModal.classList.remove("show");
+
+});
+
+/* VALIDATION FUNCTION */
+
+function showWarning(message){
+
+    warningText.innerText = message;
+
+    warningModal.classList.add("show");
+
+}
+
+/* CHECK REQUIRED */
+
+function validateForm(){
+
+    let valid = true;
+
+    const requiredFields = [
+
+        {
+            id:"namaMasjid",
+            message:"Nama masjid belum diisi 😁"
+        },
+
+        {
+            id:"kota",
+            message:"Kota / Kabupaten belum diisi 😁"
+        },
+
+        {
+            id:"alamat",
+            message:"Alamat lengkap belum diisi 😁"
+        },
+
+        {
+            id:"pengurus",
+            message:"Nama pengurus belum diisi 😁"
+        },
+
+        {
+            id:"wa",
+            message:"Nomor WhatsApp belum diisi 😁"
+        }
+
+    ];
+
+    /* RESET ERROR */
+
+    document
+    .querySelectorAll(".input-box")
+    .forEach(box=>{
+
+        box.classList.remove("input-error");
+
+    });
+
+    for(const field of requiredFields){
+
+        const input =
+        document.getElementById(field.id);
+
+        if(input.value.trim() === ""){
+
+            valid = false;
+
+            input
+            .closest(".input-box")
+            .classList.add("input-error");
+
+            showWarning(field.message);
+
+            input.focus();
+
+            break;
+        }
+
+    }
+
+    return valid;
+
+}
+/* =========================
+   WEBSITE LOADING
+========================= */
+
+const websiteLoader =
+document.getElementById("websiteLoader");
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        websiteLoader.classList.add("hide");
+
+    },3000);
+
+});
+
+
+</script>
+
+</body>
+</html>
